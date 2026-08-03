@@ -1,0 +1,29 @@
+# Credenciais e configuração sensível
+.env
+.aws/
+*.pem
+credentials
+config
+
+# Dados brutos gerados localmente (não versionar dado, só código)
+raw/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# dbt (para quando integrarmos)
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Sistema operacional / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
