@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: mart_indicadores_economicos
+    description: "Tabela final combinando dólar, Selic e IPCA por dia, pronta para consumo/análise"
+    columns:
+      - name: data_referencia
+        description: "Data de referência (granularidade diária)"
+        tests:
+          - unique
+          - not_null
+      - name: dolar_venda
+        description: "Cotação do dólar comercial (venda) do dia"
+        tests:
+          - not_null
+      - name: selic_taxa
+        description: "Taxa Selic do dia. Pode ser nula nos dias mais recentes devido a defasagem de publicação da série em relação ao dólar (Selic costuma publicar com atraso de 1+ dia útil). Configurado como 'warn' em vez de 'error' por esse motivo — um nulo pontual no fim da série é esperado, não é falha de pipeline."
+        tests:
+          - not_null:
+              config:
+                severity: warn

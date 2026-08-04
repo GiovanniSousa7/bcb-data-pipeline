@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_dolar
+    description: "Cotação diária do dólar comercial, com tipos tratados"
+    columns:
+      - name: data_referencia
+        description: "Data da cotação"
+        tests:
+          - unique
+          - not_null
+      - name: dolar_venda
+        description: "Valor da cotação de venda em reais"
+        tests:
+          - not_null
+
+  - name: stg_selic
+    description: "Taxa Selic diária, com tipos tratados"
+    columns:
+      - name: data_referencia
+        description: "Data de referência da taxa"
+        tests:
+          - unique
+          - not_null
+      - name: selic_taxa
+        description: "Valor da taxa Selic"
+        tests:
+          - not_null
+
+  - name: stg_ipca
+    description: "IPCA mensal, com tipos tratados"
+    columns:
+      - name: data_referencia
+        description: "Data de referência do índice (primeiro dia do mês)"
+        tests:
+          - unique
+          - not_null
+      - name: ipca_variacao_mensal
+        description: "Variação percentual mensal do IPCA"
+        tests:
+          - not_null

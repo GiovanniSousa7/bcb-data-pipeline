@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bcb_raw
+    description: "Dados brutos do Banco Central, catalogados via AWS Glue a partir do S3"
+    database: awsdatacatalog
+    schema: bcb_pipeline_raw
+    tables:
+      - name: dolar_comercial_venda
+        description: "Cotação diária do dólar comercial (venda), série 1 do SGS"
+      - name: taxa_selic_diaria
+        description: "Taxa Selic diária, série 11 do SGS"
+      - name: ipca_mensal
+        description: "Índice de Preços ao Consumidor Amplo (IPCA), série 433 do SGS"
